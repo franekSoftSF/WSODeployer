@@ -125,9 +125,14 @@ At the end the script prints the console address and **the user `admin` with its
 > the encrypted secrets. Run `run-linux.sh backup` / `run-windows.ps1 -Action backup` after the setup and copy the
 > result off the host ([server-setup.md](server-setup.md), section 7).
 
-> **Coming in the next release**: the server scripts are being extended (connector MSI and technician app fetched for
-> the release, an *upgrade* action, import of certificates, an answer file for unattended installs). This section will
-> describe them; until then the steps above apply.
+> **More in [server-setup.md](server-setup.md)**:
+> - **without questions**: copy `answers.env.example` to `answers.env`, fill it in and run the script with
+>   `--unattended` / `-NonInteractive` (section 3);
+> - **TLS from your CA**: a PFX, or certificate, key and chain as PEM files - the chain is checked and joined; a company CA
+>   for the server's outbound calls (proxy with TLS inspection) is trusted the same way (section 4);
+> - **Downloads page**: the connector MSI and the technician app come with the server image; `fetch-downloads` takes them
+>   from a release on demand (section 9);
+> - **update**: `upgrade --check` says what would happen, `upgrade` makes a backup first, then updates (section 10).
 
 ## 4. Configure the server in the web console
 

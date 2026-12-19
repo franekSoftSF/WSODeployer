@@ -38,10 +38,10 @@ repozytorium.
 
 | Co | Gdzie |
 |---|---|
-| Serwer `WSODeployer-server-0.25.3.zip` | [Releases](../../releases) - `docker-compose.yml`, `.env.example`, `run-linux.sh` / `run-windows.ps1` (klucze, certyfikat TLS, hasło admina), przykładowa treść, MSI konektora i aplikacja technika |
-| Paczka administratora `WSODeployer-0.25.3.zip` | [Releases](../../releases) - serwer jak wyżej oraz skrypty stanowiska administratora, agenta domenowego i nośnika, silnik urządzenia |
+| Serwer `WSODeployer-server-0.25.4.zip` | [Releases](../../releases) - `docker-compose.yml`, `.env.example`, `run-linux.sh` / `run-windows.ps1` (klucze, certyfikat TLS, hasło admina), przykładowa treść, MSI konektora i aplikacja technika |
+| Paczka administratora `WSODeployer-0.25.4.zip` | [Releases](../../releases) - serwer jak wyżej oraz skrypty stanowiska administratora, agenta domenowego i nośnika, silnik urządzenia |
 | `docker-compose.yml`, `env.example` | [Releases](../../releases) - te same dwa pliki osobno |
-| Obrazy serwera | `docker pull ghcr.io/franeksoftsf/wsodeployer-api:0.25.3` i `ghcr.io/franeksoftsf/wsodeployer-nginx:0.25.3` - pobierają je skrypty serwera z paczki, nic nie budujesz |
+| Obrazy serwera | `docker pull ghcr.io/franeksoftsf/wsodeployer-api:0.25.4` i `ghcr.io/franeksoftsf/wsodeployer-nginx:0.25.4` - pobierają je skrypty serwera z paczki, nic nie budujesz |
 
 Uruchomiony serwer podaje swoją wersję pod `/api/health`.
 

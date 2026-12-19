@@ -127,9 +127,15 @@ Ten lokalny administrator istnieje zawsze.
 > sekretów. Po konfiguracji uruchom `run-linux.sh backup` / `run-windows.ps1 -Action backup` i skopiuj wynik poza
 > serwer ([server-setup.md](server-setup.md), rozdział 7).
 
-> **W następnej wersji**: skrypty serwera są rozbudowywane (MSI konektora i aplikacja technika pobierane do wydania,
-> akcja *upgrade*, import certyfikatów, plik odpowiedzi dla instalacji nienadzorowanej). Ten rozdział je opisze; do tego
-> czasu obowiązują kroki powyżej.
+> **Więcej w [server-setup.md](server-setup.md)**:
+> - **bez pytań**: skopiuj `answers.env.example` do `answers.env`, uzupełnij i uruchom skrypt z `--unattended` /
+>   `-NonInteractive` (rozdział 3);
+> - **TLS z Twojego CA**: PFX albo certyfikat, klucz i łańcuch jako pliki PEM - łańcuch jest sprawdzany i łączony; firmowe
+>   CA dla połączeń wychodzących serwera (proxy z inspekcją TLS) dodaje się tak samo (rozdział 4);
+> - **strona Pobieranie**: MSI konektora i aplikacja technika są w obrazie serwera; `fetch-downloads` pobiera je z wydania
+>   na żądanie (rozdział 9);
+> - **aktualizacja**: `upgrade --check` mówi, co by zrobił, `upgrade` najpierw robi kopię zapasową, potem aktualizuje
+>   (rozdział 10).
 
 ## 4. Konfiguracja serwera w konsoli WWW
 

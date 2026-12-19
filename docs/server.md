@@ -27,7 +27,12 @@ Dockerfile: the scripts pull the released images `ghcr.io/franeksoftsf/wsodeploy
 ```
 `WSO_PUBLIC_HOST` is the address of THIS server (where the console and the API run), not the Workspace ONE Access tenant.
 In a terminal the scripts ask for every missing value (server address, ports, deploy.cer) and confirm before building;
-answers stay in `.env`. `-NonInteractive` / `--non-interactive` never ask.
+answers stay in `.env`. `-NonInteractive` / `--unattended` never ask; the values then come from options, environment
+variables or an answers file (`answers.env`, see `answers.env.example`). Further actions in both scripts: `tls`
+(PFX or PEM with chain, checked in the nginx container by `scripts/tls-import.sh`), `trust` (company CAs for the API's
+outbound calls: `data/trust`, `SSL_CERT_FILE`), `fetch-downloads` (console Downloads files from a release, checked
+against `SHA256SUMS.txt`) and `upgrade` (backup, checked release files, pull, health check, way back in `ROLLBACK.txt`).
+Admin guide: `docs/server-setup.md`.
 
 **The console administrator always exists after the script**: the first run creates the local account `admin` with a
 random password, prints user name and password at the end and keeps them in `secrets/local-admin.txt` (owner only;
