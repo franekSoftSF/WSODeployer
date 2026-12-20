@@ -59,7 +59,7 @@ msiexec /i WSODeployer.Connector.msi /qn JOINCODE="WSOC1...." SERVICEDOMAIN=FIRM
    *WSODeployer Connector*.
 
 MSI nadaje kontu prawo „Logowanie jako usługa” oraz dostęp do folderu danych i `HKLM\SOFTWARE\WSODeployer\Connector`;
-**nie** zmienia Active Directory. Aktualizacja (nowszy MSI) zachowuje tożsamość; nowy kod powoduje ponowną rejestrację.
+**nie** zmienia Active Directory. Aktualizacja (nowszy MSI) zachowuje tożsamość - pole kodu zostaw puste; nowy kod powoduje ponowną rejestrację.
 Serwer konektora musi ufać certyfikatowi TLS serwera (publiczne CA albo własne CA w Trusted Root).
 `agent\Install-WsoAgent.ps1` zostaje do instalacji skryptem (klucz v0.12) i `-Mode task` (agent v0.2).
 
@@ -68,6 +68,14 @@ istniejące konto komputera tylko jego właścicielowi - kontu, na którym dzia�
 przełączony na inne konto (np. LocalSystem = `DOMENA\HOST$`) kończy reinstalację błędem `0xaac` („Re-using the account was
 blocked by security policy”). Albo zostaw konto, albo dodaj konto (konta) konektora do zasady kontrolera domeny *Domain
 controller: Allow computer account re-use during domain join* (Default Domain Controllers Policy → Security Options).
+
+**Aktualizacja (od 0.26.1).** Uruchom nowszy MSI i zostaw pole kodu puste. Okno pokazuje konto, na którym działa usługa, i
+wypełnia domenę i użytkownika z poprzedniej instalacji (instalacje sprzed 0.26.1 ich nie zapamiętały: wpisz je), a dla
+użytkownika domenowego prosi ponownie o hasło - Windows nie oddaje instalatorowi hasła działającej usługi. gMSA i
+LocalSystem nie wymagają niczego. Bez użytkownika albo bez hasła użytkownika domenowego MSI zatrzymuje się, zanim cokolwiek
+zmieni, zamiast przełączać usługę na LocalSystem. Po cichu:
+`msiexec /i WSODeployer.Connector.msi /qn SERVICEPASSWORD="..."` (przed 0.26.1 także `SERVICEDOMAIN=... SERVICEUSER=...`).
+Celowe przejście na LocalSystem: odinstaluj, potem zainstaluj ponownie (i przeczytaj akapit wyżej).
 ## Dalej (plan)
 
 - **Entra ID**: tryby dołączania w profilu Workgroup / AD (ODJ) / Hybrid / Entra. Entra przez pakiet bulk enrollment

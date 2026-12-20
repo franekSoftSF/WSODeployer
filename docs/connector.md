@@ -59,7 +59,7 @@ msiexec /i WSODeployer.Connector.msi /qn JOINCODE="WSOC1...." SERVICEDOMAIN=CORP
    *WSODeployer Connector*.
 
 The MSI grants the account "Log on as a service" and access to the data folder and `HKLM\SOFTWARE\WSODeployer\Connector`;
-it does **not** change Active Directory. An upgrade (a newer MSI) keeps the identity; a new code makes the service register
+it does **not** change Active Directory. An upgrade (a newer MSI) keeps the identity - leave the code empty; a new code makes the service register
 again. The server TLS certificate must be trusted by the connector server (public CA or your own CA in Trusted Root).
 `agent\Install-WsoAgent.ps1` stays for scripted installs (v0.12 key) and `-Mode task` (v0.2 agent).
 
@@ -68,6 +68,14 @@ existing computer account only for its owner - the account the connector ran as 
 another account (e.g. LocalSystem = `DOMAIN\HOST$`) fails a reinstall with `0xaac` ("Re-using the account was blocked by
 security policy"). Either keep the account, or add the connector account(s) to the domain controller policy *Domain
 controller: Allow computer account re-use during domain join* (Default Domain Controllers Policy → Security Options).
+
+**Upgrade (0.26.1 and later).** Run the newer MSI and leave the code empty. The dialog shows the account the service runs
+as and fills domain and user from the previous installation (installations before 0.26.1 did not keep them: type them),
+then asks for the password of a domain user again - Windows does not give an installer the password of a running service.
+A gMSA or LocalSystem needs nothing. Without the user, or a domain user without its password, the MSI stops before it
+changes anything instead of moving the service to LocalSystem. Silent:
+`msiexec /i WSODeployer.Connector.msi /qn SERVICEPASSWORD="..."` (before 0.26.1 also `SERVICEDOMAIN=... SERVICEUSER=...`).
+To move to LocalSystem on purpose: uninstall, then install again (and read the paragraph above).
 ## Next (planned)
 
 - **Entra ID**: profile join modes Workgroup / AD (ODJ) / Hybrid / Entra. Entra via a Windows Configuration Designer
